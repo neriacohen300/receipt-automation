@@ -23,6 +23,9 @@ desktop, not in `Program Files`.
 An antivirus program may hold a version it has never seen, sometimes for hours (Avast does this). The update then says so and the
 present version stays in place. Try again later: the download is kept. Do not switch the antivirus program off.
 
+**Trial versions:** Settings > Behaviour > *Also offer trial versions* shows a new version before everyone else gets it. Use
+this only on the computer of the person who tries new versions. Once a version is approved, everyone is offered the same file.
+
 By hand: close the program and replace `ReceiptAutomation.exe`. Settings, IDs, history and unfinished sessions of every
 earlier version are taken over, and going back to an older version works too. Damaged settings are restored
 from a second copy.
@@ -76,16 +79,19 @@ recognised. The column for the marks (here A) may hold Excel checkboxes, TRUE/FA
 
 ## Use
 
-1. **Import Excel** and check the preview. Hover over a row marked ⚠ to see why.
+1. **Import Excel** and check the preview. Hover over a row marked ⚠ to see why. To correct a row, right-click it and choose
+   **Correct…**, see below. If the last run ended early, the program offers at the start to go on with that file.
 2. Choose the starting row and the initiatives.
 3. **Simulate** runs through all rows without sending anything.
 4. **Test one record** enters a single real record. Check it in the destination, then answer the question.
 5. **Check for problems** lists everything that could stop the run: missing IDs, which you can enter right there, rows
-   with mistakes or in doubt, shortcuts taken by other programs, a locked output file, and unusual dates or amounts. Red points must be
-   solved. **Start** shows the list by itself if there is something to decide.
-6. **Start**, read the summary, then click into the empty Receipt Number field of the destination and
+   with mistakes, which you can correct right there, rows in doubt, shortcuts taken by other programs, a locked output file, unusual
+   dates or amounts, and receipt numbers missing in the sequence (1004, 1006). Red points must be solved. **Start** shows the list by itself if there is something to decide.
+6. To end at a certain time, tick **Stop at** and set it. The record in progress is completed, then the run ends. A time that has
+   passed today means tomorrow. It can also be changed during a pause.
+7. **Start**, read the summary, then click into the empty Receipt Number field of the destination and
    press **F8**.
-7. Leave mouse and keyboard alone while it runs. The floating bar shows the progress, the time left and when
+8. Leave mouse and keyboard alone while it runs. The floating bar shows the progress, the time left and when
    the run will be done. The estimate starts from your delays and corrects itself with the real speed. Pauses
    do not count.
 
@@ -103,6 +109,15 @@ changes them by itself. The card *Progress* shows how much typing was saved; the
 is an estimate you can set under Settings > Behaviour.
 
 The updated copy is saved next to the original as `<name>_completed.xlsx`.
+
+## Correct a row
+
+Right-click a row, choose **Correct…** and change the value. The Excel file itself is not changed. Corrected values are blue in the
+preview, are typed from then on, are remembered for this file and are also written into the updated copy. **As in Excel** removes
+them. Rows that were entered or are in doubt cannot be corrected.
+
+If the row is changed in Excel afterwards, the correction is not used any more, and the program says so before the start. A
+new file with the same name never gets the corrections of the old one.
 
 ## Totals
 
@@ -123,9 +138,11 @@ and one after every 100 records with the time left (adjustable). If the program 
 during a run, for example because the computer turned off, ntfy sends a warning. The messages contain only the row number
 and the counts. Anyone who knows the channel name can read them.
 
+**A summary of the day at …** tells in the evening how many receipts were entered and how often a run stopped. It waits at ntfy,
+so it arrives even if the computer is off by then. There is none on days on which nothing was entered.
+
 To follow someone else's computer, enter its channel name in ntfy on your own phone. The phone can only read: it cannot
 control the program.
-
 
 ## What the statuses mean
 
@@ -162,6 +179,8 @@ you found.
 - If another program has reserved a key such as F3, the start is refused with an explanation.
 - If the destination runs as administrator, this program must too.
 - Rows submitted earlier are recognised when the same file is imported again.
+- Missing receipt numbers are only looked for if most numbers of the file follow each other. Jumps of more than 100 count as
+  another receipt book, and numbers entered from other files are not missing.
 
 Settings, history, logs and backups are in `%LOCALAPPDATA%\ReceiptAutomation`. They contain names and
 amounts from your files. The history prevents duplicates, so do not delete it between runs.
