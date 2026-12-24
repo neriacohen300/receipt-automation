@@ -8,8 +8,7 @@ time. The original Excel file is never changed. Runs on Windows 10 and 11.
 Download `ReceiptAutomation.exe` from [the latest release](https://github.com/neriacohen300/receipt-automation/releases/latest), copy it to any folder and start it. Python is not needed. The program is not
 signed, so Windows SmartScreen may ask once: choose *More info*, then *Run anyway*.
 
-The program is in Hebrew if Windows is, otherwise in English. The button at the top (**עברית** / **English**)
-switches at any time between runs. Names, initiatives, IDs and data are yours and are never translated. Log files and the history are always in English.
+The program is in Hebrew if Windows is, otherwise in English. **More > עברית** / **English** switches at any time between runs. Names, initiatives, IDs and data are yours and are never translated. Log files and the history are always in English.
 
 ## Update
 
@@ -17,13 +16,13 @@ From version 1.10 on, the program updates itself. When a new version has been pu
 appears at the top. It downloads the new version from GitHub, checks the developer's signature, tries whether it starts
 on this computer and only then replaces the program. Nothing happens without a click and never during a run.
 **More > Look for a new version** asks at once, **More > Go back to version …** restores the earlier one, and
-Settings > Behaviour switches the automatic search off. The program must be in a folder you may write to, such as the
+Settings > General switches the automatic search off. The program must be in a folder you may write to, such as the
 desktop, not in `Program Files`.
 
 An antivirus program may hold a version it has never seen, sometimes for hours (Avast does this). The update then says so and the
 present version stays in place. Try again later: the download is kept. Do not switch the antivirus program off.
 
-**Trial versions:** Settings > Behaviour > *Also offer trial versions* shows a new version before everyone else gets it. Use
+**Trial versions:** Settings > General > *Also offer trial versions* shows a new version before everyone else gets it. Use
 this only on the computer of the person who tries new versions. Once a version is approved, everyone is offered the same file.
 
 By hand: close the program and replace `ReceiptAutomation.exe`. Settings, IDs, history and unfinished sessions of every
@@ -33,14 +32,14 @@ from a second copy.
 ## Profiles
 
 One profile holds everything for one kind of data: Excel columns, key sequence, delays, formats, initiative IDs
-and history. Shortcuts and language are shared. Choose the profile at the top of the window.
+and history. Shortcuts and language are shared. If there is more than one, choose the profile at the top of the window.
 
-1. **Profiles > New profile…**: enter a name and start from a copy of a profile or from the original settings.
+1. **More > Profiles > New profile…**: enter a name and start from a copy of a profile or from the original settings.
 2. **Excel columns**: choose the column of each field. If the Excel file is already imported, the list shows its
    headers. Set fields you do not have to "Not in the file", use **Add field** for others, and choose a column
    for the completed marks (it may be empty).
    **Content** decides how a field is entered: *Text* as it is in Excel, *Date* in the format chosen under
-   **Behaviour**, *Amount* as a number with its decimals. Dates and amounts are checked before the start, text is not.
+   **Typing**, *Amount* as a number with its decimals. Dates and amounts are checked before the start, text is not.
 3. **Key sequence**: put the keys and fields in the order of the destination, and tick **Submits** at every key
    that saves the record.
    Or let the program find out: click **Record…**, see below.
@@ -48,7 +47,7 @@ and history. Shortcuts and language are shared. Choose the profile at the top of
 
 ### Record a key sequence
 
-**Settings > Key sequence > Record…** builds the sequence while you enter one receipt by hand:
+**Settings > Key sequence > Record…** (tick *Show all settings*) builds the sequence while you enter one receipt by hand:
 
 1. Import the Excel file and set the Excel columns first, then click **Record…** and choose a row.
 2. Click **Start recording**, click the first field of an empty record in the destination and press **F8**.
@@ -62,7 +61,7 @@ example F7, name, ENTER), the sequence can search too. If you type its ID, every
 
 ### Another computer
 
-**Profiles > Export profile…** saves the current profile with its IDs as a `.receiptprofile` file, and
+**More > Profiles > Export profile…** saves the current profile with its IDs as a `.receiptprofile` file, and
 **Import profile…** adds it on the other computer as a new profile. Shortcuts, history and the phone channel are not included.
 
 The updated copy of another profile is named `<file>_<profile>_completed.xlsx`. The profile **Standard** cannot be
@@ -79,6 +78,20 @@ recognised. The column for the marks (here A) may hold Excel checkboxes, TRUE/FA
 
 ## Use
 
+### Simple view
+
+The program starts with three large buttons and one sentence that says what to do next:
+
+1. **Choose file**, or drag the Excel file onto the window. Recent files are listed with what is left in them.
+2. **Look at … point(s)** appears if something needs attention, for example a missing ID.
+3. **Start**, then click into the empty Receipt Number field of the destination and press **F8**.
+4. **Stop** or **ESC** stops at once.
+
+If only a part of the file is selected in the full view, the simple view says so. **Full view** at the top shows everything
+described below. The program remembers the view.
+
+### Full view
+
 1. **Import Excel** and check the preview. Hover over a row marked ⚠ to see why. To correct a row, right-click it and choose
    **Correct…**, see below. If the last run ended early, the program offers at the start to go on with that file.
 2. Choose the starting row and the initiatives.
@@ -86,7 +99,9 @@ recognised. The column for the marks (here A) may hold Excel checkboxes, TRUE/FA
 4. **Test one record** enters a single real record. Check it in the destination, then answer the question.
 5. **Check for problems** lists everything that could stop the run: missing IDs, which you can enter right there, rows
    with mistakes, which you can correct right there, rows in doubt, shortcuts taken by other programs, a locked output file, unusual
-   dates or amounts, and receipt numbers missing in the sequence (1004, 1006). Red points must be solved. **Start** shows the list by itself if there is something to decide.
+   dates or amounts, and receipt numbers missing in the sequence (1004, 1006). It also names donations that may be listed twice (same
+   name, date and amount under another receipt number, in this file or in an earlier one) and values that seem to be in the wrong
+   column, such as a name without letters or a date in another year than the rest. Red points must be solved. **Start** shows the list by itself if there is something to decide.
 6. To end at a certain time, tick **Stop at** and set it. The record in progress is completed, then the run ends. A time that has
    passed today means tomorrow. It can also be changed during a pause.
 7. **Start**, read the summary, then click into the empty Receipt Number field of the destination and
@@ -104,9 +119,12 @@ recognised. The column for the marks (here A) may hold Excel checkboxes, TRUE/FA
 If a run stops, a window says what happened and what to do now, step by step. **Send a report…** in it sends the
 technical details, without names, amounts or receipt numbers, to the phones that follow this computer.
 
-**Faster:** Settings > Timing shows which delays may be worth lowering and how much time that saves. The program never
-changes them by itself. The card *Progress* shows how much typing was saved; the time for one receipt typed by hand
-is an estimate you can set under Settings > Behaviour.
+A **sound** tells when a run is finished or needs help. The call for help is repeated for up to two minutes, until someone touches the
+mouse or keyboard. Settings > General switches it off.
+
+**Faster: More > Speed test…** enters up to 10 real receipts with shorter delays. Check them in the destination, then keep the new speed or go
+back. Nothing in the settings changes before you decide. Settings > Speed shows each delay. The program also shows how much typing was
+saved; the time for one receipt typed by hand is an estimate you can set under Settings > General.
 
 The updated copy is saved next to the original as `<name>_completed.xlsx`.
 
@@ -119,11 +137,26 @@ them. Rows that were entered or are in doubt cannot be corrected.
 If the row is changed in Excel afterwards, the correction is not used any more, and the program says so before the start. A
 new file with the same name never gets the corrections of the old one.
 
-## Totals
+## Summary, search and monthly report
 
-After **Start**, a window shows how many receipts were entered and their total amount, for each initiative and
-overall. Compare it with the destination. Rows in doubt are listed separately and not counted. **Totals…** above the
-log opens it again and can also show all rows marked as entered in the file.
+After **Start**, a summary shows how many receipts were entered, how long it took, and the total amount for each initiative and
+overall. It can be printed or saved. Compare it with the destination. Rows in doubt are listed separately and not counted. **More > Totals of this file…**
+opens it again and can also show all rows marked as entered in the file.
+
+**More > Find a receipt…** finds a receipt by number, name, initiative or amount and shows when it was entered and from which file.
+
+**More > Monthly report…** lists the receipts and amounts of a month for each initiative, by the day of entry or by the date on the receipt, to print
+or to save as PDF. It contains what the program entered, not what was typed by hand.
+
+## Backup
+
+Once a week the program saves its settings, IDs, profiles and history as a ZIP file. The last 8 are kept. **Choose a folder on a USB drive
+or in a cloud folder** under Settings > General: a copy on the same computer does not help if that computer breaks. The files contain names and
+amounts, so keep them private.
+
+On a new computer: install the program, then **More > Backup > Restore from a backup…**. Receipts entered after the backup was made
+are unknown to the program then and could be entered twice, so compare with the destination first. The data that was there before is kept in
+`before_restore`.
 
 ## Phone messages
 
@@ -153,20 +186,20 @@ control the program.
 | Needs review | Stopped after the first ENTER. It may or may not be saved. Never repeated automatically. |
 | Aborted / Failed | Stopped before submission. Clear the partly entered record in the destination. |
 
-For *Needs review*, look the receipt up in the destination, then right-click the row and choose what
+For *Needs review*, look the receipt up in the destination, then click **Look at … point(s)** or **Check for problems** and say what
 you found.
 
 ## Good to know
 
 - **Date:** the date of each row is typed into both fields after the receipt number, as day/month/year.
-  Settings > Behaviour offers other formats; the start screen shows how the first date will be typed.
+  Settings > Typing offers other formats; the start screen shows how the first date will be typed.
 - The run stops before submitting if a search leaves the number of another initiative in the field, or
   if the destination opens a message after a number was entered.
 - **Your own IDs:** type the ID next to an initiative (for example 461 for Food Bank) and the program
   enters it directly, without F3 and without a search. IDs are saved on this computer and used for every
   file. The start screen lists them: check them, because the destination may not reveal a wrong one.
 - **After an ID** no TAB is sent, because the destination jumps to the next field by itself. If the name
-  ends up in the initiative field, switch that option off in Settings > Behaviour.
+  ends up in the initiative field, switch that option off in Settings > Typing.
 - **Initiatives without an ID** are searched. The first time an initiative occurs in a run it is searched by name, and the
   number the destination shows (such as 461) is remembered. After that the number is typed without a
   search. Every run starts with an empty list, so *Test one record* always searches. The Details column
@@ -174,8 +207,9 @@ you found.
 - **Numpad ENTER:** the program sends the regular ENTER. If the destination needs the one on the
   numeric keypad, open Settings > Key sequence and choose `numpad enter` in the ENTER steps (13 is the
   initiative search, 19 and 20 submit the record). Each step can be set separately.
-- The computer is kept awake during a run (Settings > Behaviour). While a run is paused, the screen may turn off.
-- If keys arrive too fast, raise the delays in Settings > Timing.
+- The computer is kept awake during a run (Settings > General). While a run is paused, the screen may turn off.
+- If keys arrive too fast, raise the delays in Settings > Speed.
+- Speed, Typing, Shortcuts, Excel columns and Key sequence appear in the settings after ticking *Show all settings*.
 - If another program has reserved a key such as F3, the start is refused with an explanation.
 - If the destination runs as administrator, this program must too.
 - Rows submitted earlier are recognised when the same file is imported again.
