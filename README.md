@@ -8,14 +8,14 @@ time. The original Excel file is never changed. Runs on Windows 10 and 11.
 Download `ReceiptAutomation.exe` from [the latest release](https://github.com/neriacohen300/receipt-automation/releases/latest), copy it to any folder and start it. Python is not needed. The program is not
 signed, so Windows SmartScreen may ask once: choose *More info*, then *Run anyway*.
 
-The program is in Hebrew if Windows is, otherwise in English. **More > עברית** / **English** switches at any time between runs. Names, initiatives, IDs and data are yours and are never translated. Log files and the history are always in English.
+The program is in Hebrew if Windows is, otherwise in English. **Tools > עברית** / **English** switches at any time between runs. Names, initiatives, IDs and data are yours and are never translated. Log files and the history are always in English.
 
 ## Update
 
 From version 1.10 on, the program updates itself. When a new version has been published, the button **Update to …**
 appears at the top. It downloads the new version from GitHub, checks the developer's signature, tries whether it starts
 on this computer and only then replaces the program. Nothing happens without a click and never during a run.
-**More > Look for a new version** asks at once, **More > Go back to version …** restores the earlier one, and
+**Tools > Look for a new version** asks at once, **Tools > Go back to version …** restores the earlier one, and
 Settings > General switches the automatic search off. The program must be in a folder you may write to, such as the
 desktop, not in `Program Files`.
 
@@ -32,9 +32,9 @@ from a second copy.
 ## Profiles
 
 One profile holds everything for one kind of data: Excel columns, key sequence, delays, formats, initiative IDs
-and history. Shortcuts and language are shared. If there is more than one, choose the profile at the top of the window.
+and history. Shortcuts and language are shared. If there is more than one, choose the profile at the top of the paper.
 
-1. **More > Profiles > New profile…**: enter a name and start from a copy of a profile or from the original settings.
+1. **Tools > Profiles > New profile…**: enter a name and start from a copy of a profile or from the original settings.
 2. **Excel columns**: choose the column of each field. If the Excel file is already imported, the list shows its
    headers. Set fields you do not have to "Not in the file", use **Add field** for others, and choose a column
    for the completed marks (it may be empty).
@@ -43,7 +43,7 @@ and history. Shortcuts and language are shared. If there is more than one, choos
 3. **Key sequence**: put the keys and fields in the order of the destination, and tick **Submits** at every key
    that saves the record.
    Or let the program find out: click **Record…**, see below.
-4. Use **Simulate**, then **Test one record**.
+4. Use **Simulate** (in the full view), then **Test one record**.
 
 ### Record a key sequence
 
@@ -61,7 +61,7 @@ example F7, name, ENTER), the sequence can search too. If you type its ID, every
 
 ### Another computer
 
-**More > Profiles > Export profile…** saves the current profile with its IDs as a `.receiptprofile` file, and
+**Tools > Profiles > Export profile…** saves the current profile with its IDs as a `.receiptprofile` file, and
 **Import profile…** adds it on the other computer as a new profile. Shortcuts, history and the phone channel are not included.
 
 The updated copy of another profile is named `<file>_<profile>_completed.xlsx`. The profile **Standard** cannot be
@@ -78,26 +78,31 @@ recognised. The column for the marks (here A) may hold Excel checkboxes, TRUE/FA
 
 ## Use
 
+The window works like an office typing machine. On the paper you read what is going on, with the keys below it you decide. The
+red pointer on the scale between them shows how many receipts are done. A colour always means the same: red needs you, yellow is
+where the program is typing, blue is what you wrote yourself. **Settings > General > Colours** offers light, dark or as in Windows.
+
 ### Simple view
 
-The program starts with three large buttons and one sentence that says what to do next:
-
 1. **Choose file**, or drag the Excel file onto the window. Recent files are listed with what is left in them.
-2. **Look at … point(s)** appears if something needs attention, for example a missing ID.
+2. The paper shows how many receipts are ready. A red line such as **2 points to look at** appears if something needs attention,
+   for example a missing ID.
 3. **Start**, then click into the empty Receipt Number field of the destination and press **F8**.
 4. **Stop** or **ESC** stops at once.
 
-If only a part of the file is selected in the full view, the simple view says so. **Full view** at the top shows everything
-described below. The program remembers the view.
+What is not needed every day is in the menus **File**, **Receipts** and **Tools**. If only a part of the file is selected in
+the full view, the simple view says so. **Full view** at the top puts the rows, the initiatives and the log beside the paper.
+The program remembers the view.
 
 ### Full view
 
-1. **Import Excel** and check the preview. Hover over a row marked ⚠ to see why. To correct a row, right-click it and choose
-   **Correct…**, see below. If the last run ended early, the program offers at the start to go on with that file.
+1. **Choose file** and check the preview. A sign in the column *Done* shows how each row stands; a red one needs you, hover over it
+   to see why. To correct a row, right-click it and choose **Correct…**, see below. If the last run ended early, the program offers
+   at the start to go on with that file.
 2. Choose the starting row and the initiatives.
 3. **Simulate** runs through all rows without sending anything.
 4. **Test one record** enters a single real record. Check it in the destination, then answer the question.
-5. **Check for problems** lists everything that could stop the run: missing IDs, which you can enter right there, rows
+5. **Receipts > Check for problems…**, or the red line on the paper, lists everything that could stop the run: missing IDs, which you can enter right there, rows
    with mistakes, which you can correct right there, rows in doubt, shortcuts taken by other programs, a locked output file, unusual
    dates or amounts, and receipt numbers missing in the sequence (1004, 1006). It also names donations that may be listed twice (same
    name, date and amount under another receipt number, in this file or in an earlier one) and values that seem to be in the wrong
@@ -122,7 +127,7 @@ technical details, without names, amounts or receipt numbers, to the phones that
 A **sound** tells when a run is finished or needs help. The call for help is repeated for up to two minutes, until someone touches the
 mouse or keyboard. Settings > General switches it off.
 
-**Faster: More > Speed test…** enters up to 10 real receipts with shorter delays. Check them in the destination, then keep the new speed or go
+**Faster: Tools > Speed test…** enters up to 10 real receipts with shorter delays. Check them in the destination, then keep the new speed or go
 back. Nothing in the settings changes before you decide. Settings > Speed shows each delay. The program also shows how much typing was
 saved; the time for one receipt typed by hand is an estimate you can set under Settings > General.
 
@@ -140,12 +145,12 @@ new file with the same name never gets the corrections of the old one.
 ## Summary, search and monthly report
 
 After **Start**, a summary shows how many receipts were entered, how long it took, and the total amount for each initiative and
-overall. It can be printed or saved. Compare it with the destination. Rows in doubt are listed separately and not counted. **More > Totals of this file…**
+overall. It can be printed or saved. Compare it with the destination. Rows in doubt are listed separately and not counted. **Receipts > Totals of this file…**
 opens it again and can also show all rows marked as entered in the file.
 
-**More > Find a receipt…** finds a receipt by number, name, initiative or amount and shows when it was entered and from which file.
+**Receipts > Find a receipt…** finds a receipt by number, name, initiative or amount and shows when it was entered and from which file.
 
-**More > Monthly report…** lists the receipts and amounts of a month for each initiative, by the day of entry or by the date on the receipt, to print
+**Receipts > Monthly report…** lists the receipts and amounts of a month for each initiative, by the day of entry or by the date on the receipt, to print
 or to save as PDF. It contains what the program entered, not what was typed by hand.
 
 ## Backup
@@ -154,7 +159,7 @@ Once a week the program saves its settings, IDs, profiles and history as a ZIP f
 or in a cloud folder** under Settings > General: a copy on the same computer does not help if that computer breaks. The files contain names and
 amounts, so keep them private.
 
-On a new computer: install the program, then **More > Backup > Restore from a backup…**. Receipts entered after the backup was made
+On a new computer: install the program, then **Tools > Backup > Restore from a backup…**. Receipts entered after the backup was made
 are unknown to the program then and could be entered twice, so compare with the destination first. The data that was there before is kept in
 `before_restore`.
 
@@ -186,7 +191,7 @@ control the program.
 | Needs review | Stopped after the first ENTER. It may or may not be saved. Never repeated automatically. |
 | Aborted / Failed | Stopped before submission. Clear the partly entered record in the destination. |
 
-For *Needs review*, look the receipt up in the destination, then click **Look at … point(s)** or **Check for problems** and say what
+For *Needs review*, look the receipt up in the destination, then open **Receipts > Check for problems** and say what
 you found.
 
 ## Good to know
@@ -215,6 +220,7 @@ you found.
 - Rows submitted earlier are recognised when the same file is imported again.
 - Missing receipt numbers are only looked for if most numbers of the file follow each other. Jumps of more than 100 count as
   another receipt book, and numbers entered from other files are not missing.
+- The typeface is a changed version of Miriam Libre by Michal Sahar, used under the SIL Open Font License 1.1.
 
 Settings, history, logs and backups are in `%LOCALAPPDATA%\ReceiptAutomation`. They contain names and
 amounts from your files. The history prevents duplicates, so do not delete it between runs.
