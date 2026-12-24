@@ -99,6 +99,8 @@ The program remembers the view.
 1. **Choose file** and check the preview. A sign in the column *Done* shows how each row stands; a red one needs you, hover over it
    to see why. To correct a row, right-click it and choose **Correct…**, see below. If the last run ended early, the program offers
    at the start to go on with that file.
+   To leave rows out, select them, right-click and choose **Do not enter…**. The program remembers this for the file; the Excel
+   file itself is not changed.
 2. Choose the starting row and the initiatives.
 3. **Simulate** runs through all rows without sending anything.
 4. **Test one record** enters a single real record. Check it in the destination, then answer the question.
@@ -108,12 +110,14 @@ The program remembers the view.
    name, date and amount under another receipt number, in this file or in an earlier one) and values that seem to be in the wrong
    column, such as a name without letters or a date in another year than the rest. Red points must be solved. **Start** shows the list by itself if there is something to decide.
 6. To end at a certain time, tick **Stop at** and set it. The record in progress is completed, then the run ends. A time that has
-   passed today means tomorrow. It can also be changed during a pause.
+   passed today means tomorrow. It can also be changed during a pause. **Stop after** enters only so many receipts; **Start** goes on
+   with the next ones.
 7. **Start**, read the summary, then click into the empty Receipt Number field of the destination and
    press **F8**.
-8. Leave mouse and keyboard alone while it runs. The floating bar shows the progress, the time left and when
-   the run will be done. The estimate starts from your delays and corrects itself with the real speed. Pauses
-   do not count.
+8. Mouse and keyboard have no effect while receipts are entered, so a click cannot put a value into the wrong field. Only the
+   shortcuts, the volume keys and the program's own windows still react. During a pause and at the end everything works as usual.
+   Settings > General switches this off. The floating bar shows the progress, the time left and when the run will be done. The estimate
+   starts from your delays and corrects itself with the real speed. Pauses do not count.
 
 | Shortcut | Action |
 |---|---|
@@ -122,7 +126,10 @@ The program remembers the view.
 | ESC | Stop immediately |
 
 If a run stops, a window says what happened and what to do now, step by step. **Send a report…** in it sends the
-technical details, without names, amounts or receipt numbers, to the phones that follow this computer.
+technical details, without names, amounts or receipt numbers, to the phones that follow this computer. If another program came to the
+front, its name is shown. **Help > Why it stopped…** counts the reasons of the last 30 days and says what helps.
+
+**Help > How it works…** (F1) is a guide of two pages with pictures, to read or to print.
 
 A **sound** tells when a run is finished or needs help. The call for help is repeated for up to two minutes, until someone touches the
 mouse or keyboard. Settings > General switches it off.
@@ -147,6 +154,10 @@ new file with the same name never gets the corrections of the old one.
 After **Start**, a summary shows how many receipts were entered, how long it took, and the total amount for each initiative and
 overall. It can be printed or saved. Compare it with the destination. Rows in doubt are listed separately and not counted. **Receipts > Totals of this file…**
 opens it again and can also show all rows marked as entered in the file.
+
+**Compare with the destination…** in the summary finds a difference. Type the total that the destination shows, for everything or for
+one initiative. If it is not the same, the program looks for what explains it, for example a single receipt with exactly the
+missing amount. These are hints to look at; nothing is changed.
 
 **Receipts > Find a receipt…** finds a receipt by number, name, initiative or amount and shows when it was entered and from which file.
 
@@ -176,7 +187,7 @@ and one after every 100 records with the time left (adjustable). If the program 
 during a run, for example because the computer turned off, ntfy sends a warning. The messages contain only the row number
 and the counts. Anyone who knows the channel name can read them.
 
-**A summary of the day at …** tells in the evening how many receipts were entered and how often a run stopped. It waits at ntfy,
+**A summary of the day at …** tells in the evening how many receipts were entered, how often a run stopped and why. It waits at ntfy,
 so it arrives even if the computer is off by then. There is none on days on which nothing was entered.
 
 To follow someone else's computer, enter its channel name in ntfy on your own phone. The phone can only read: it cannot
@@ -186,7 +197,7 @@ control the program.
 
 | Status | Meaning |
 |---|---|
-| Submitted (unconfirmed) | Both ENTERs were sent and the destination returned to its main window. It did **not** confirm the record. Ticked in the updated file. |
+| Entered | Both ENTERs were sent and the destination returned to its main window. The destination sends no confirmation, so the program cannot know more than that: compare the totals at the end. Ticked in the updated file. |
 | Confirmed by operator | You checked that it was saved. Ticked. |
 | Needs review | Stopped after the first ENTER. It may or may not be saved. Never repeated automatically. |
 | Aborted / Failed | Stopped before submission. Clear the partly entered record in the destination. |
@@ -224,3 +235,9 @@ you found.
 
 Settings, history, logs and backups are in `%LOCALAPPDATA%\ReceiptAutomation`. They contain names and
 amounts from your files. The history prevents duplicates, so do not delete it between runs.
+
+**Names and amounts are deleted after a year**, a whole month at a time: from the history and its copies, from the logs, and with the
+copies of Excel files that the program makes before each run. Receipt numbers, dates, initiatives and results stay, so nothing is
+entered twice, and the monthly report keeps its totals. A receipt can then only be found by its number. Your Excel files and the
+updated copies are never deleted, and the weekly backups contain the old names until 8 newer ones have been written. Settings > General offers
+two years or never.
