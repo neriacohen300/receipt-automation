@@ -205,6 +205,17 @@ control the program.
 For *Needs review*, look the receipt up in the destination, then open **Receipts > Check for problems** and say what
 you found.
 
+### A receipt number that was entered before
+
+The program does not enter a receipt number twice by itself. If you change a row in Excel after it was entered, or the receipt is
+in another file as well, the row waits, and **Receipts > Check for problems** shows what was entered and what the row says now.
+
+- **You corrected a name or an amount:** correct it in the destination too. The program never changes what is already there.
+- **The receipt number is wrong:** correct the row.
+- **It is really another receipt:** press **Decide…** and tick it. What you do not tick is left out from now on.
+
+If numbers start again every year, a receipt of another year counts as a new one when its name and amount are different too.
+
 ## Good to know
 
 - **Date:** the date of each row is typed into both fields after the receipt number, as day/month/year.
@@ -228,7 +239,7 @@ you found.
 - Speed, Typing, Shortcuts, Excel columns and Key sequence appear in the settings after ticking *Show all settings*.
 - If another program has reserved a key such as F3, the start is refused with an explanation.
 - If the destination runs as administrator, this program must too.
-- Rows submitted earlier are recognised when the same file is imported again.
+- Rows entered earlier are recognised when the file is imported again, also if rows were added, removed or sorted since.
 - Missing receipt numbers are only looked for if most numbers of the file follow each other. Jumps of more than 100 count as
   another receipt book, and numbers entered from other files are not missing.
 - The typeface is a changed version of Miriam Libre by Michal Sahar, used under the SIL Open Font License 1.1.
