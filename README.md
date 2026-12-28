@@ -140,6 +140,20 @@ saved; the time for one receipt typed by hand is an estimate you can set under S
 
 The updated copy is saved next to the original as `<name>_completed.xlsx`.
 
+## Amounts in dollars
+
+If the file has amounts with a dollar sign, the paper shows a box: **Convert dollars to shekels**. The program then enters the
+amount in shekels, at the representative rate of the Bank of Israel for the date of each receipt. On a day without a rate, such as a
+Saturday or a holiday, it is the last one before. The paper and the start window show the rate, the preview shows the shekels. The
+choice is remembered for the profile. **Receipts > Find a receipt…** shows both amounts afterwards.
+
+- It does not matter whether the sign is typed (`$100`) or belongs to the number format of the cell. Dollars of other countries
+  are not converted; such a row is left out and named.
+- Without the box, `$100` is entered as 100, and the program says so before the start.
+- Rates come from the public service of the Bank of Israel over the internet; only the dates are sent. Known rates are kept. If a
+  rate is not known, the receipt is left out until it is. The program never guesses.
+- Your Excel file and its updated copy keep the dollar amounts. What was entered keeps the rate it was entered with.
+
 ## Correct a row
 
 Right-click a row, choose **Correct…** and change the value. The Excel file itself is not changed. Corrected values are blue in the
